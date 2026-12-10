@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "storm-st"
+version = "0.2.1"
+description = "Predict spot-level spatial transcriptomics from H&E whole-slide images with STORM"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+dependencies = [
+  "torch>=2.1", "torchvision", "timm>=1.0", "einops", "transformers",
+  "matplotlib", "safetensors", "huggingface_hub", "numpy", "pandas",
+  "scikit-learn", "opencv-python-headless", "pillow", "anndata",
+  "openslide-python", "openslide-bin",
+]
+
+[project.optional-dependencies]
+czi = ["pylibCZIrw"]
+
+[project.scripts]
+storm-st = "storm_st.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["storm_st*"]

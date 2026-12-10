@@ -1,0 +1,7 @@
+release*/
+out*/
+__pycache__/
+*.egg-info/
+.superpowers/
+HF_TOKEN
+CHANGELOG.md
